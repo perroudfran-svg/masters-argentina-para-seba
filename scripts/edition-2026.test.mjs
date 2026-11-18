@@ -53,4 +53,11 @@ test('editions index starts with Miami 2026 and links to its dedicated page', ()
  assert.ok(index.match(/<a[^>]*data-history-year="2026"[^>]*>/)?.[0].includes('href="../ediciones/2026/"'));
  assert.ok(index.includes('href="../ediciones/2026/">Ver la edición 2026'));
  assert.equal((index.match(/id="history-2026"/g) || []).length, 1);
+ const edition = index.slice(index.indexOf('id="history-2026"'), index.indexOf('id="history-2025"'));
+ assert.deepEqual([...edition.matchAll(/class="history-group-title">([^<]+)/g)].map(m=>m[1]), ['Speakers','Sedes','Agenda','Sponsors y apoyos']);
+ assert.equal((edition.match(/class="history-person"/g) || []).length, 23);
+ assert.equal((edition.match(/<time>/g) || []).length, 19);
+ assert.ok(edition.includes('Wolfe University Center'));
+ assert.ok(edition.includes('FIU Adam Smith Center for Economic Freedom'));
+
 });
