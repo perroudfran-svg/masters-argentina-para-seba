@@ -41,7 +41,7 @@ Visit `http://127.0.0.1:8000/`. Nested pages also work when the whole site is se
 
 ## Images
 
-115 unique images used in the current sections are hosted in Cloudinary cloud `lzfq7irq` under `masters-argentina/`. Historical-archive images retain their existing local files. External albums, institutional sites, videos, presentations and signup links retain their original destinations. Original image files remain in this repository as backups.
+115 unique images used in the current sections are hosted in Cloudinary cloud `lzfq7irq` under `masters-argentina/`. Historical-archive images retain their existing local files. The 2026 consolidation adds local photos in `assets/edition-2026/` (37 optimized images, about 1.5 MB total); these do not require Cloudinary uploads. See `docs/edition-2026-migration.md`. External albums, institutional sites, videos, presentations and signup links retain their original destinations. Original image files remain in this repository as backups.
 
 `cloudinary-images.json` records the delivery URL mapping; the source template contains the runtime-source equivalent as `CLOUDINARY_IMAGES`. When replacing an image, upload the new image, update both mappings, and update its dimensions in `scripts/image-dimensions.json` if necessary. Rebuild afterward. Use a new asset/version URL for a replacement so it is immediately distinguishable from cached images. Raster delivery uses automatic format/quality; SVGs and the favicon retain their original formats. Do not upload the historical library without a new request.
 

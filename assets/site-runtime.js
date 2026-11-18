@@ -77,7 +77,17 @@ function initHistoryTimeline(page){
  };
  update();
 }
-function initEdition2026(){document.querySelectorAll('.edition-2026 img').forEach(img=>{img.addEventListener('error',()=>{img.hidden=true;const fallback=document.createElement('span');fallback.className='e26-image-fallback';fallback.textContent=img.alt||'Foto de Miami 2026';img.after(fallback);},{once:true});});document.querySelectorAll('[data-e26-jump]').forEach(button=>button.addEventListener('click',()=>{document.getElementById(button.dataset.e26Jump)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}));}
+function initEdition2026(){
+ document.querySelectorAll('.e26-team-block').forEach(block=>{
+  const input=block.querySelector('[data-e26-team-search]');const result=block.querySelector('[data-e26-team-result]');
+  input.closest('label').hidden=false;
+  const normalize=value=>value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  input.addEventListener('input',()=>{const query=normalize(input.value.trim());let count=0;
+   block.querySelectorAll('.e26-team-card').forEach(card=>{card.hidden=!normalize(card.textContent).includes(query);if(!card.hidden)count++;});
+   block.querySelectorAll('.e26-team-groups>section').forEach(group=>{group.hidden=![...group.querySelectorAll('.e26-team-card')].some(card=>!card.hidden);});
+   result.hidden=!query;result.textContent=count+(block.closest('[lang="en"]')?(count===1?' member found':' members found'):(count===1?' integrante encontrado':' integrantes encontrados'));
+  });
+ });const english=document.getElementById('e26-english');if(english){if(location.hash==='#e26-english')english.open=true;document.querySelectorAll('a[href="#e26-english"]').forEach(link=>link.addEventListener('click',()=>{english.open=true;}));}document.querySelectorAll('.edition-2026 img').forEach(img=>{img.addEventListener('error',()=>{img.hidden=true;const fallback=document.createElement('span');fallback.className='e26-image-fallback';fallback.textContent=img.alt||'Foto de Miami 2026';img.after(fallback);},{once:true});});document.querySelectorAll('[data-e26-jump]').forEach(button=>button.addEventListener('click',()=>{document.getElementById(button.dataset.e26Jump)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}));}
 
 const nav = document.getElementById('main-nav');
 const toggle = document.querySelector('.menu-toggle');

@@ -33,7 +33,7 @@ Hash fragments are not sent to the server. Old `#` bookmarks use client-side com
 
 ## Separate 2026 properties
 
-The existing `conferencia2026.mastersargentina.org` and `2026.mastersargentina.org` properties remain unchanged. The organization must select an authoritative 2026 destination and decide whether to consolidate those sites or retain a distinct archive summary. This update does not redirect those properties, claim ownership of them, or shorten the current visible 2026 page. Its canonical identifies the current Netlify archive page only.
+On November 18, 2026, Francis confirmed consolidation at `https://mastersargentina.org/ediciones/2026/`. The prepared migration brings the public conference content into that page: complete agenda, speakers, testimonials, sponsors/supporters, photos and the 32-member organizing team. English content is retained in a native disclosure. See `edition-2026-migration.md` for sources, validation and redirect destinations. The external `conferencia2026.mastersargentina.org` and `2026.mastersargentina.org` hosts remain unchanged until the migration is reviewed and their administrators configure redirects; no DNS change is part of this work.
 
 ## Search Console and measurement
 
