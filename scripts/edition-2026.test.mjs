@@ -44,3 +44,13 @@ test('2026 no longer sends readers to the old conference for its content', () =>
  assert.ok(!html.includes('/api/team'));
  assert.ok(html.includes('https://rcreativeproductions.pixieset.com/masterargentinafloridastudents/'));
 });
+
+
+test('editions index starts with Miami 2026 and links to its dedicated page', () => {
+ const index = fs.readFileSync(new URL('../ediciones/index.html', import.meta.url), 'utf8');
+ assert.ok(index.includes('id="history-2026"'));
+ assert.ok(index.indexOf('id="history-2026"') < index.indexOf('id="history-2025"'));
+ assert.ok(index.match(/<a[^>]*data-history-year="2026"[^>]*>/)?.[0].includes('href="../ediciones/2026/"'));
+ assert.ok(index.includes('href="../ediciones/2026/">Ver la edición 2026'));
+ assert.equal((index.match(/id="history-2026"/g) || []).length, 1);
+});
